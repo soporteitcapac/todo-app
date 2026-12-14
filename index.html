@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App — Lista de tareas</title>
+  <meta name="description" content="Aplicación web de lista de tareas: organiza, completa y filtra tus pendientes." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-gradient" aria-hidden="true"></div>
+
+  <main class="app" aria-label="Aplicación de lista de tareas">
+    <header class="app-header">
+      <div class="app-header__row">
+        <div>
+          <h1 class="app-title">Mis tareas</h1>
+          <p class="app-subtitle" id="date-label">Hoy</p>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar tema">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="task-form" class="task-form" autocomplete="off">
+        <input
+          id="task-input"
+          class="task-input"
+          type="text"
+          placeholder="¿Qué necesitas hacer hoy?"
+          aria-label="Nueva tarea"
+          maxlength="140"
+        />
+        <button type="submit" class="add-btn" aria-label="Agregar tarea">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="filters" role="tablist" aria-label="Filtrar tareas">
+        <button class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Activas</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completadas</button>
+      </div>
+    </header>
+
+    <section class="app-body">
+      <ul id="task-list" class="task-list" aria-label="Lista de tareas"></ul>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <span class="empty-state__emoji">🌱</span>
+        <p class="empty-state__title">Todo despejado</p>
+        <p class="empty-state__text">Agrega una tarea para empezar a organizarte.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer" id="app-footer" hidden>
+      <span id="task-count" class="task-count">0 tareas pendientes</span>
+      <button id="clear-completed" class="link-btn">Limpiar completadas</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
